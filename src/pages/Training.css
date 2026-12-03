@@ -1,0 +1,124 @@
+.training h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* Search bar */
+.drill-search {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #46d369;
+}
+
+.drill-search input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+/* Category filters */
+.drill-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.drill-filters button {
+  background: #151916;
+  color: #aaaaaa;
+  border: 1px solid #29332b;
+  border-radius: 10px;
+  padding: 12px 20px;
+  transition: 0.2s;
+}
+
+.drill-filters button:hover {
+  border-color: #46d369;
+  color: white;
+}
+
+.drill-filters button.selected {
+  background: #46d369;
+  color: #080a09;
+  font-weight: bold;
+}
+
+/* Exercise cards */
+.drill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.drill-card {
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 18px;
+  padding: 25px;
+  transition: 0.2s;
+}
+
+.drill-card:hover {
+  transform: translateY(-4px);
+  border-color: #46d369;
+}
+
+.drill-card svg {
+  display: block;
+  width: 100%;
+  height: 140px;
+  padding: 48px;
+  background: #203329;
+  color: #46d369;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.drill-card h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.drill-card p {
+  color: #46d369;
+}
+
+.drill-card span {
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .drill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .drill-card {
+    padding: 12px;
+  }
+
+  .drill-card h2 {
+    font-size: 16px;
+  }
+
+  .drill-card svg {
+    height: 100px;
+    padding: 30px;
+  }
+
+  .drill-filters button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

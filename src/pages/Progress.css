@@ -1,0 +1,187 @@
+.progress h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* Statistics */
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.stat-card h2 {
+  color: #46d369;
+  font-size: 30px;
+  margin-bottom: 0;
+}
+
+/* Calendar */
+.calendar-card {
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+  margin: 0;
+}
+
+.calendar-header button {
+  display: flex;
+  background: #252e28;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.calendar-header button:hover {
+  background: #35483a;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.weekday {
+  text-align: center;
+  color: #aaaaaa;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.calendar-day {
+  min-height: 65px;
+  background: #1d231f;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.calendar-day:hover {
+  border-color: #46d369;
+  background: #253329;
+}
+
+.calendar-day.selected {
+  background: #46d369;
+  color: #080a09;
+  font-weight: bold;
+}
+
+/* Training status */
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 25px;
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+/* Selected day's information */
+.day-details {
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.session-details {
+  border-top: 1px solid #29332b;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.session-details h3 {
+  color: #46d369;
+}
+
+/* Recovery reminder */
+.recovery-reminder {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.recovery-reminder svg {
+  color: #46d369;
+  flex-shrink: 0;
+}
+
+.recovery-reminder h3 {
+  margin: 0 0 8px;
+}
+
+.recovery-reminder p {
+  margin: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .progress-stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card h2 {
+    font-size: 20px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  .calendar-card {
+    padding: 12px;
+  }
+
+  .calendar-grid {
+    gap: 5px;
+  }
+
+  .calendar-day {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .weekday {
+    font-size: 11px;
+  }
+
+  .calendar-legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,170 @@
+.account h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Player profile */
+.player-profile {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 30px;
+}
+
+.player-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 130px;
+  background: #203329;
+  color: #46d369;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.edit-profile {
+  background: #46d369;
+  color: #080a09;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+.edit-profile:hover {
+  background: #68ed89;
+}
+
+/* Account sections */
+.account-section {
+  margin-top: 35px;
+}
+
+.account-section h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.account-option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  background: #151916;
+  color: white;
+  border: 1px solid #29332b;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 12px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.account-option:hover {
+  border-color: #46d369;
+  background: #203329;
+}
+
+.account-option svg {
+  color: #46d369;
+  flex-shrink: 0;
+}
+
+.account-option div {
+  flex: 1;
+}
+
+.account-option h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.account-option p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Membership */
+.membership-card {
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 35px;
+}
+
+.membership-card > svg {
+  color: #e8bd55;
+  margin-bottom: 15px;
+}
+
+.membership-details {
+  background: linear-gradient(120deg, #203329, #151916);
+  border: 1px solid #35483a;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.membership-details h3 {
+  color: #46d369;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.membership-details h2 {
+  font-size: 32px;
+}
+
+.membership-details button {
+  width: 100%;
+  background: #29332b;
+  color: #aaaaaa;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  font-weight: bold;
+  cursor: not-allowed;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .player-profile {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .player-avatar {
+    width: 85px;
+    height: 85px;
+  }
+
+  .player-avatar svg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .account-option {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .account-option p {
+    font-size: 12px;
+  }
+
+  .membership-card {
+    padding: 20px;
+  }
+
+  .membership-details {
+    padding: 20px;
+  }
+}
