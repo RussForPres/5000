@@ -1,133 +1,241 @@
 .recovery h1 {
   font-size: 36px;
-  font-weight: 800;
   margin-bottom: 10px;
 }
 
-/* Recovery categories */
 .recovery-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
   margin-top: 30px;
 }
 
 .recovery-card {
   background: #151916;
   border: 1px solid #29332b;
-  border-radius: 20px;
-  padding: 30px;
-  transition: 0.2s;
-}
-
-.recovery-card:hover {
-  border-color: #46d369;
+  border-radius: 16px;
+  padding: 25px;
 }
 
 .recovery-card svg {
   color: #46d369;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .recovery-card h2 {
-  font-size: 24px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.recovery-card button {
-  background: #203329;
-  color: #46d369;
-  border: 1px solid #35483a;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-.recovery-card button:hover {
+.recovery button {
   background: #46d369;
   color: #080a09;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-/* Hydration */
+.recovery button:hover {
+  background: #39b85a;
+}
+
+.recovery button:disabled {
+  background: #29332b;
+  color: #aaaaaa;
+  cursor: not-allowed;
+}
+
 .hydration-card {
   display: flex;
   align-items: center;
-  gap: 25px;
-  background: #151916;
-  border: 1px solid #29332b;
-  border-radius: 20px;
-  padding: 30px;
-  margin-top: 30px;
+  gap: 20px;
+  background: #101d26;
+  border: 1px solid #25485c;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
 }
 
 .hydration-card svg {
-  color: #55aaff;
+  color: #38bdf8;
   flex-shrink: 0;
 }
 
-.hydration-card h2 {
-  margin-bottom: 8px;
-}
-
 .hydration-card p {
-  margin: 0;
+  margin-bottom: 0;
 }
 
-/* Recommended meals */
 .recommended-meals {
-  margin-top: 40px;
+  margin-top: 35px;
+}
+
+.meal-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 20px;
+}
+
+.meal-search svg {
+  color: #46d369;
+  flex-shrink: 0;
+}
+
+.meal-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font: inherit;
+}
+
+.meal-search:focus-within {
+  border-color: #46d369;
+}
+
+.meal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.meal-filters button {
+  background: #1d231f;
+  color: #dddddd;
+  border: 1px solid #29332b;
+  border-radius: 20px;
+}
+
+.meal-filters button:hover {
+  background: #46d369;
+  color: #080a09;
 }
 
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 20px;
 }
 
 .meal-card {
+  display: flex;
+  flex-direction: column;
+  background: #151916;
+  border: 1px solid #29332b;
+  border-radius: 16px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.meal-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.meal-card h3 {
+  margin: 0 0 8px;
+}
+
+.meal-card button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.recipe-details {
   background: #151916;
   border: 1px solid #29332b;
   border-radius: 16px;
   padding: 25px;
+  margin-top: 25px;
 }
 
-.meal-card h3 {
+.recipe-details h2 {
+  margin-top: 25px;
+}
+
+.recipe-image {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.recipe-details li {
+  color: #cccccc;
+  line-height: 1.8;
+}
+
+.recipe-details p {
+  line-height: 1.8;
+}
+
+.recipe-details a {
+  display: inline-block;
   color: #46d369;
-  margin-top: 0;
+  margin-top: 15px;
+  font-weight: 700;
 }
 
-.meal-card p {
-  margin-bottom: 0;
+.recovery button:focus-visible,
+.recipe-details a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
-/* Mobile layout */
+@media (max-width: 1000px) {
+  .meal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
+  .recovery h1 {
+    font-size: 28px;
+  }
+
   .recovery-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 15px;
   }
 
   .recovery-card {
     padding: 20px;
   }
 
-  .recovery-card button {
-    width: 100%;
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-image {
+    height: 220px;
+  }
+
+  .meal-search {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .meal-search button {
+    padding: 10px;
   }
 
   .hydration-card {
     padding: 20px;
-    gap: 15px;
+    align-items: flex-start;
   }
 
-  .meal-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .meal-card {
+  .recipe-details {
     padding: 20px;
   }
 }
