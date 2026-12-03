@@ -8,7 +8,9 @@ import {
   Clock,
   Camera
 } from "lucide-react";
+
 import { useTraining } from "../contexts/TrainingContext";
+import PhotoUpload from "../components/PhotoUpload";
 import "./Training.css";
 
 const drills = [
@@ -68,6 +70,7 @@ function Training() {
   const [completedDrills, setCompletedDrills] = useState([]);
   const [notes, setNotes] = useState("");
   const [photoError, setPhotoError] = useState("");
+  const [photoLoading, setPhotoLoading] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -158,7 +161,9 @@ function Training() {
   function uploadPhoto(event, setter) {
     const file = event.target.files[0];
 
-    if (!file) return;
+    event.target.value = "";
+
+    if (!file || photoLoading) return;
 
     if (!file.type.startsWith("image/")) {
       setPhotoError("Please select an image.");
@@ -166,19 +171,65 @@ function Training() {
     }
 
     setPhotoError("");
+    setPhotoLoading(true);
     setter(null);
 
     const reader = new FileReader();
 
-    reader.onload = () => setter(reader.result);
-    reader.onerror = () =>
+    reader.onload = () => {
+      const image = new Image();
+
+      image.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+
+          const scale = Math.min(
+            1,
+            800 / Math.max(image.width, image.height)
+          );
+
+          canvas.width = Math.round(image.width * scale);
+          canvas.height = Math.round(image.height * scale);
+
+          const context = canvas.getContext("2d");
+
+          context.drawImage(
+            image,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+          );
+
+          setter(canvas.toDataURL("image/jpeg", 0.7));
+        } catch {
+          setPhotoError("Unable to process your picture.");
+        } finally {
+          setPhotoLoading(false);
+        }
+      };
+
+      image.onerror = () => {
+        setPhotoError(
+          "Unable to open this picture. Try a JPG or PNG image."
+        );
+
+        setPhotoLoading(false);
+      };
+
+      image.src = reader.result;
+    };
+
+    reader.onerror = () => {
       setPhotoError("Unable to load your picture.");
+      setPhotoLoading(false);
+    };
 
     reader.readAsDataURL(file);
   }
 
   function startWorkout() {
-    if (!beforePhoto) return;
+    if (!beforePhoto || photoLoading) return;
 
     setCompletedDrills([]);
     setSeconds(0);
@@ -195,11 +246,11 @@ function Training() {
   }
 
   function finishWorkout() {
-    if (!afterPhoto || startedAt === null) return;
+    if (!afterPhoto || startedAt === null || photoLoading) return;
 
     const duration = (Date.now() - startedAt) / 60000;
 
-    completeSession(duration, {
+    const saved = completeSession(duration, {
       estimatedDuration: estimatedMinutes,
       beforePhoto,
       afterPhoto,
@@ -211,6 +262,11 @@ function Training() {
           ...getSettings(drill)
         }))
     });
+
+    if (saved === false) {
+      setPhotoError("Training is currently locked.");
+      return;
+    }
 
     setStartedAt(null);
     navigate("/progress");
@@ -224,15 +280,17 @@ function Training() {
         <section className="photo-card">
           <Camera size={40} />
 
-          <h2>Take Your Starting Picture</h2>
+          <h2>Add Your Starting Picture</h2>
+
           <p>Your workout timer starts when you submit it.</p>
 
-          <input
-            type="file"
-            accept="image/*"
-            capture="environment"
+          <PhotoUpload
             onChange={(e) => uploadPhoto(e, setBeforePhoto)}
           />
+
+          {photoLoading && (
+            <p role="status">Processing picture...</p>
+          )}
 
           {photoError && <p role="alert">{photoError}</p>}
 
@@ -246,7 +304,7 @@ function Training() {
 
           <button
             className="workout-button"
-            disabled={!beforePhoto}
+            disabled={!beforePhoto || photoLoading}
             onClick={startWorkout}
           >
             SUBMIT & START WORKOUT
@@ -254,6 +312,7 @@ function Training() {
 
           <button
             className="secondary-button"
+            disabled={photoLoading}
             onClick={() => setStage("builder")}
           >
             Back
@@ -317,7 +376,10 @@ function Training() {
             disabled={
               completedDrills.length !== selectedDrills.length
             }
-            onClick={() => setStage("after")}
+            onClick={() => {
+              setPhotoError("");
+              setStage("after");
+            }}
           >
             FINISH WORKOUT
           </button>
@@ -339,16 +401,17 @@ function Training() {
         <section className="photo-card">
           <Camera size={40} />
 
-          <h2>Take Your Finishing Picture</h2>
+          <h2>Add Your Finishing Picture</h2>
 
           <p>Submitting your picture will log your workout.</p>
 
-          <input
-            type="file"
-            accept="image/*"
-            capture="environment"
+          <PhotoUpload
             onChange={(e) => uploadPhoto(e, setAfterPhoto)}
           />
+
+          {photoLoading && (
+            <p role="status">Processing picture...</p>
+          )}
 
           {photoError && <p role="alert">{photoError}</p>}
 
@@ -370,7 +433,7 @@ function Training() {
 
           <button
             className="workout-button"
-            disabled={!afterPhoto}
+            disabled={!afterPhoto || photoLoading}
             onClick={finishWorkout}
           >
             SUBMIT & LOG WORKOUT
@@ -378,6 +441,7 @@ function Training() {
 
           <button
             className="secondary-button"
+            disabled={photoLoading}
             onClick={() => setStage("active")}
           >
             Return to Workout
@@ -524,7 +588,10 @@ function Training() {
           <button
             className="workout-button"
             disabled={selectedDrills.length === 0}
-            onClick={() => setStage("before")}
+            onClick={() => {
+              setPhotoError("");
+              setStage("before");
+            }}
           >
             START WORKOUT
           </button>

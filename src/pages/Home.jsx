@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Flame, Snowflake, Camera } from "lucide-react";
 import { useTraining } from "../contexts/TrainingContext";
+import PhotoUpload from "../components/PhotoUpload";
 
 function Home() {
   const [stage, setStage] = useState("question");
@@ -61,7 +62,9 @@ function Home() {
   function uploadRecoveryPhoto(event) {
     const file = event.target.files[0];
 
-    if (!file) return;
+    event.target.value = "";
+
+    if (!file || photoLoading) return;
 
     if (!file.type.startsWith("image/")) {
       setMessage("Please select an image.");
@@ -77,30 +80,39 @@ function Home() {
       const image = new Image();
 
       image.onload = () => {
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(
-          1,
-          800 / Math.max(image.width, image.height)
-        );
+        try {
+          const canvas = document.createElement("canvas");
 
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
+          const scale = Math.min(
+            1,
+            800 / Math.max(image.width, image.height)
+          );
 
-        const context = canvas.getContext("2d");
-        context.drawImage(
-          image,
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
+          canvas.width = Math.round(image.width * scale);
+          canvas.height = Math.round(image.height * scale);
 
-        setPhoto(canvas.toDataURL("image/jpeg", 0.7));
-        setPhotoLoading(false);
+          const context = canvas.getContext("2d");
+
+          context.drawImage(
+            image,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+          );
+
+          setPhoto(canvas.toDataURL("image/jpeg", 0.7));
+        } catch {
+          setMessage("Unable to process this picture.");
+        } finally {
+          setPhotoLoading(false);
+        }
       };
 
       image.onerror = () => {
-        setMessage("Unable to load this picture.");
+        setMessage(
+          "Unable to open this picture. Try a JPG or PNG image."
+        );
         setPhotoLoading(false);
       };
 
@@ -116,7 +128,15 @@ function Home() {
   }
 
   function saveCheckIn() {
-    if (recordRecoveryCheckIn(activity, notes, photo)) {
+    if (photoLoading) return;
+
+    if (
+      recordRecoveryCheckIn(
+        activity,
+        notes,
+        photo ?? todayCheckIn?.photo ?? null
+      )
+    ) {
       setMessage("Today's recovery check-in has been saved.");
       setNotes("");
       setPhoto(null);
@@ -209,17 +229,19 @@ function Home() {
 
                 <p>Add a recovery picture (optional)</p>
 
-                <input
-                  style={inputStyle}
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
+                <PhotoUpload
                   onChange={uploadRecoveryPhoto}
                 />
 
-                {photo && (
+                {photoLoading && (
+                  <p role="status">
+                    Processing picture...
+                  </p>
+                )}
+
+                {(photo || todayCheckIn?.photo) && (
                   <img
-                    src={photo}
+                    src={photo || todayCheckIn.photo}
                     alt="Recovery check-in"
                     style={{
                       width: "100%",
@@ -278,6 +300,7 @@ function Home() {
                           if (endInjury()) {
                             setStage("question");
                             setMessage("");
+                            setPhoto(null);
                           }
                         }}
                       >
