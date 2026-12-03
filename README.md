@@ -1,16 +1,132 @@
-# React + Vite
+# 5000
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+5000 is a soccer training planner and progress tracker designed to help players work toward 5,000 hours of deliberate soccer training.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Soccer drill library
+- Custom workout builder
+- Estimated workout duration
+- Before and after training pictures
+- Training timer
+- Training history and progress calendar
+- Streaks and achievements
+- Rest days and soccer study tracking
+- Injury recovery mode and daily check-ins
+- Recovery guides
+- Meal search and recipes
+- Responsive desktop and mobile layouts
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- React Router
+- React Context
+- JavaScript
+- CSS
+- Lucide React
+- LocalStorage
+- Vitest
+- React Testing Library
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Clone the repository and run:
+
+```bash
+npm install
+npm run dev
+```
+
+## Application Routes
+
+| Route | Description |
+| --- | --- |
+| / | Home and daily training check-in |
+| /training | Drill library and workout builder |
+| /progress | Training history and achievements |
+| /recovery | Recovery guides and meal discovery |
+| /account | Membership and upcoming features |
+| * | 404 page |
+
+## External API
+
+The application uses TheMealDB API to retrieve recipes,
+meal pictures, ingredients and cooking instructions.
+
+The application includes loading states, error handling
+and meal search functionality.
+
+API: https://www.themealdb.com/api.php
+
+## State Management
+
+React useState manages individual component state.
+
+React Context manages shared training data, workout
+sessions, streaks, achievements and injury recovery.
+
+LocalStorage saves progress between browser visits.
+
+## Testing
+
+Run automated tests using:
+
+```bash
+npx vitest run
+```
+
+Ten automated tests have passed, covering page rendering,
+button interactions, training state and injury restrictions.
+
+The application has also been visually tested in desktop
+and mobile browser layouts.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+The production build completed successfully.
+
+## Deployment
+
+Deployment platform: Vercel
+
+Live website: Pending deployment
+
+## Screenshots
+
+Screenshots will be added before final submission.
+
+## Known Limitations
+
+- Training data is stored locally in the browser.
+- Browser storage has limited capacity for pictures.
+- Online accounts and cloud synchronization are not implemented.
+- Injury restrictions are enforced locally.
+- Long-term streak edge cases require additional testing.
+- Meal recommendations are not personalized.
+- Interactive drill demonstrations are not yet available.
+
+## Future Features
+
+- AI-generated training plans
+- Hands-free AI voice coaching
+- Adaptive weekly workouts
+- Augmented reality drill setup
+- Customizable 3D player avatars
+- Interactive drill demonstrations
+- Personalized nutrition
+- Training community
+- Training reminders
+- Separate camera and file upload options
+- Online accounts and cloud storage
+
+## Developer
+
+Russell Joseph
+
+5000 - Every hour counts.
